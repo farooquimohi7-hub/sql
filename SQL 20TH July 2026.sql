@@ -152,3 +152,132 @@ select * from accounts where Balance > 20000 and AccountType = "Savings";
 select * from accounts where balance > 20000 or AccountType = "Salary";
 
 select * from accounts where balance between 40000 and 50000;
+
+show tables;
+desc customers;
+desc accounts;
+desc branches;
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(1, "BankOfIndia", "Baroda",7715809765);
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(2, "BankOfBaroda", "Vashi",9821322697);
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(3, "BankOfMaharashtra", "Mazgaon",7715809768);
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(4, "Kotak", "Bandra",7715809761);
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(5, "HDFC", "Dadar",7715809763);
+
+select * from branches;
+
+select distinct(BranchName) from branches;
+
+
+
+update branches set branchphone = 9967057375 where branchid=3;
+
+insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
+(6, "IndusInd", "Khar",9821591177);
+
+desc loans;
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(1, 10000, 5,'2026-05-01', '2027-05-01');
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(2, 20000, 6,'2026-06-01', '2027-06-01');
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(3, 30000, 7,'2026-07-01', '2027-07-01');
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(4, 40000, 8,'2026-08-01', '2027-08-01');
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(5, 50000, 10,'2026-09-01', '2027-09-01');
+
+select * from loans;
+
+select * from accounts;
+#to find the unique accounttype
+select distinct(AccountType) from accounts;
+#groupby
+select min(balance), AccountType from accounts group by AccountType;
+select max(balance), AccountType from accounts group by AccountType;
+select count(balance), AccountType from accounts group by AccountType;
+select sum(balance), AccountType from accounts group by AccountType;
+select avg(balance), AccountType from accounts group by AccountType;
+
+select distinct(BranchName) from branches;
+select distinct(BranchAddress) from branches;
+#null handling
+select * from customers;
+
+update customers set email = " " where customerid=4;
+
+update customers set email = null where customerid=4;
+
+select * from customers where email is null;
+
+update customers set lastname = null where customerid=1;
+
+select * from customers where lastname is null;
+
+select * from customers where email is not null;
+
+select * from customers where lastname is not null;
+
+desc transactions;
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(1, '2026-09-01', 250000,"Cash");
+
+select * from transactions;
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(2, '2026-01-01', 30000,"Card");
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(3, '2026-02-01', 35000,"UPI");
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(4, '2026-03-01', 40000,"Cash");
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(5, '2026-04-01', 45000,"Card");
+
+insert into transactions(TransactionID, TransactionDate, Amount, TransactionType) values
+(6, '2026-05-01', 50000,"UPI");
+
+select * from transactions;
+
+select * from loans;
+
+select * from loans where StartDate>"2026-07-01";
+
+delete from loans where LoanId=5;
+
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
+(5, 50000, 10,'2026-09-01', '2027-09-01');
+
+select max(InterestRate) from loans;
+
+select * from loans order by interestrate desc limit 1;
+select interestrate from loans order by interestrate desc limit 1;
+
+select interestrate from loans order by interestrate desc limit 1 offset 1;
+#Cases
+select * from accounts;
+select AccountId, AccountType, Balance,
+case
+when Balance>40000 then "Rich"
+when Balance>30000 then "Stable"
+when Balance>20000 then "AVG"
+else "Work Hard"
+end
+as accounttype from accounts;
