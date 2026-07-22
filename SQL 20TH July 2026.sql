@@ -281,3 +281,83 @@ when Balance>20000 then "AVG"
 else "Work Hard"
 end
 as accounttype from accounts;
+
+select * from accountbranches;
+select * from accounts;
+select * from branches;
+select * from customers;
+select * from dr332;
+select * from loans;
+select * from transactions;
+
+select AccountID, Balance, rank() over (order by Balance desc) from accounts; #rank formula
+update accounts set balance=40000 where accountid=103;
+
+select LoanID, LoanAmount, rank() over (order by LoanAmount desc) from loans;
+update loans set LoanAmount=50000 where LoanID=4;
+
+select LoanID, LoanAmount, dense_rank() over (order by LoanAmount desc) from loans; #dense rank
+
+select AccountID, Balance, dense_rank() over (order by Balance desc) from accounts;
+
+select TransactionID, Amount, rank() over (order by Amount desc) from transactions;
+
+select AccountID, Balance, AccountType, rank() over (partition by AccountType order by Balance desc) as typewise_ranking from accounts;
+update accounts set balance=30000 where accountid=102;
+
+select * from accounts;
+
+update accounts set balance=50000 where accountid=103;
+
+select AccountID, Balance, AccountType, percent_rank() over (partition by AccountType order by Balance desc) as typewise_ranking from accounts; #percent rank #partition by
+
+select AccountID, Balance, lead(Balance) over (order by Balance desc) as lead_balance from accounts; #lead
+
+select AccountID, Balance, lag(Balance) over (order by Balance desc) as lead_balance from accounts; #lag
+
+select AccountID, AccountType, Balance from accounts where AccountType= "Savings" or AccountType="Salary";
+#Membership
+select AccountID, AccountType, Balance from accounts where AccountType in ("Savings", "Salary");
+
+select LoanID, LoanAmount, InterestRate, rank() over (partition by InterestRate order by LoanAmount desc) as loanwise_ranking from loans;
+
+select LoanID, LoanAmount, InterestRate, dense_rank() over (partition by InterestRate order by LoanAmount desc) as loanwise_ranking from loans;
+
+select LoanID, LoanAmount, InterestRate, percent_rank() over (partition by InterestRate order by LoanAmount desc) as loanwise_ranking from loans;
+
+select LoanID, LoanAmount, lead(LoanAmount) over (order by LoanAmount desc) as lead_LoanAmount from loans; #lead
+
+update loans set LoanAmount=50000 where LoanID=4;
+
+select * from loans;
+
+select LoanID, LoanAmount, lag(LoanAmount) over (order by LoanAmount desc) as lead_LoanAmount from loans; #lead
+
+select LoanID, LoanAmount, dense_rank() over (order by LoanAmount desc) from loans; #dense rank
+
+select LoanID, LoanAmount, rank() over (order by LoanAmount desc) from loans; #rank
+
+select LoanID, LoanAmount, percent_rank() over (order by LoanAmount desc) from loans; #percent rank
+#having clause
+select min(Balance), AccountType from accounts group by AccountType;
+
+select min(Balance), AccountType from accounts group by AccountType order by min(Balance);
+
+select min(Balance), AccountType from accounts group by AccountType having (min(Balance)>100000) order by min(Balance);
+
+update accounts set Balance=100000 where AccountID=105;
+update accounts set Balance=200000 where AccountID=104;
+update accounts set Balance=300000 where AccountID=103;
+update accounts set Balance=400000 where AccountID=102;
+update accounts set Balance=500000 where AccountID=101;
+
+select * from accounts;
+select * from transactions;
+
+select min(Amount), TransactionType from transactions group by TransactionType having (min(Amount)>20000) order by min(Amount);
+
+select now();
+select current_date();
+select current_time();
+select current_timestamp();
+select current_user();
