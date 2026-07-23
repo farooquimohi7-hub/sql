@@ -361,3 +361,42 @@ select current_date();
 select current_time();
 select current_timestamp();
 select current_user();
+
+select * from customers;
+
+select year(accountcreation_date) as year_of_creation from customers;
+select month(accountcreation_date) as month_of_creation from customers;
+select day(accountcreation_date) as day_of_creation from customers;
+select hour(now()), minute(now()), second(now());
+
+select datediff(now(), accountcreation_date) as total_days from customers;
+
+select datediff(now(), accountcreation_date) as total_days from customers order by total_days limit 1;
+
+select * from loans;
+select datediff(EndDate, StartDate) as duration_loan from loans;
+select date_add(now(), interval 6 day);
+select date_add(now(), interval 6 month);
+select date_add(now(), interval 6 year);
+
+select customerid, date_add(accountcreation_date, interval 6 month) as lockinperiod from customers;
+
+select greatest("2027-05-01", "2027-09-01", "2026-08-01") as the_greatest_value from loans;
+select * from accounts;
+select greatest(450,345,274,567) from accounts limit 1;
+select least(450,345,274,567) from accounts limit 1;
+#string fucntion
+select upper(firstname), lower(lastname), lower (concat(firstname," ", lastname)) as full_name from customers;
+
+select length(firstname), (lastname) from customers;
+
+select left(firstname, 2), right(firstname, 2) from customers;
+#MathFunction
+select round(270.64, 0), floor(234.51), ceil(252.25);
+select 3+5, 3-5, 3*2, 3/3, 6%4;
+select truncate(222.253,0);
+select abs(-235), abs(235);
+select mod(24,7), 24%7;
+select power(2,8);
+select sign(250);
+select exp(1);
