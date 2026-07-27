@@ -38,7 +38,7 @@ LoanId int,
 LoanAmount decimal(10,2),
 InterestRate decimal(10,2),
 StartDate date,
-EndDate date
+EndDate date, accountid int
 );
 
 ALTER TABLE customers
@@ -185,23 +185,24 @@ insert into branches(BranchID, BranchName, BranchAddress, BranchPhone) values
 (6, "IndusInd", "Khar",9821591177);
 
 desc loans;
+select * from accounts;
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate, accountid) values
+(1, 10000, 5,'2026-05-01', '2027-05-01', 101);
 
-insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
-(1, 10000, 5,'2026-05-01', '2027-05-01');
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate, accountid) values
+(2, 20000, 6,'2026-06-01', '2027-06-01', 102);
 
-insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
-(2, 20000, 6,'2026-06-01', '2027-06-01');
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate, accountid) values
+(3, 30000, 7,'2026-07-01', '2027-07-01', 103);
 
-insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
-(3, 30000, 7,'2026-07-01', '2027-07-01');
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate, accountid) values
+(4, 40000, 8,'2026-08-01', '2027-08-01', 104);
 
-insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
-(4, 40000, 8,'2026-08-01', '2027-08-01');
-
-insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate) values
-(5, 50000, 10,'2026-09-01', '2027-09-01');
+insert into loans(LoanID, LoanAmount, InterestRate, StartDate, EndDate, accountid) values
+(5, 50000, 10,'2026-09-01', '2027-09-01', 105);
 
 select * from loans;
+drop table loans;
 
 select * from accounts;
 #to find the unique accounttype
@@ -400,3 +401,20 @@ select mod(24,7), 24%7;
 select power(2,8);
 select sign(250);
 select exp(1);
+
+select * from customers;
+select * from accounts;
+
+#Joins
+
+select c.customerid, c.firstname, a.balance, a.accountid from customers c
+inner join accounts a
+on c.customerid=a.customerid;
+
+select * from loans;
+select * from accounts;
+set sql_safe_updates=0;
+
+select l.AccountID, l.LoanAmount, a.accountType, a.Balance from loans l
+inner join accounts a
+on l.AccountID=a.accountid;
